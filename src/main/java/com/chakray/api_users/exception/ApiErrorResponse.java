@@ -1,7 +1,10 @@
 package com.chakray.api_users.exception;
 
+import lombok.AllArgsConstructor;
+
 import java.time.LocalDateTime;
 
+@AllArgsConstructor
 public class ApiErrorResponse {
 
     private final String message;

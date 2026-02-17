@@ -1,5 +1,6 @@
 package com.chakray.api_users.security;
 
+import com.chakray.api_users.exception.CryptoOperationException;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
@@ -20,7 +21,7 @@ public class CryptoService {
             byte[] encrypted = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
             return Base64.getEncoder().encodeToString(encrypted);
         } catch (Exception ex) {
-            throw new IllegalArgumentException("Password encryption failed");
+            throw new CryptoOperationException("Password encryption failed", ex);
         }
     }
 
@@ -33,7 +34,7 @@ public class CryptoService {
             byte[] decrypted = cipher.doFinal(decoded);
             return new String(decrypted, StandardCharsets.UTF_8);
         } catch (Exception ex) {
-            throw new IllegalArgumentException("Password decryption failed");
+            throw new CryptoOperationException("Password decryption failed", ex);
         }
     }
 }

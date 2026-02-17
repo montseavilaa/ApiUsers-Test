@@ -43,7 +43,6 @@ public class UserRepository {
 
         u1.setAddresses(List.of(a1, a2));
 
-        // u2, u3 similares con taxId distintos
         User u2 = new User();
         u2.setId(UUID.randomUUID());
         u2.setEmail("user2@mail.com");

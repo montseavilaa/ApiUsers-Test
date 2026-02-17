@@ -26,9 +26,9 @@ The implementation intentionally avoids database usage to focus on business logi
 - Java 17
 - Spring Boot 3
 - In-memory storage (List)
-- AES-256 (GCM mode)
+- AES-256 
 - Spring Validation
-- SLF4J Logging
+- Logging
 - Springdoc OpenAPI (Swagger)
 
 ---
@@ -41,13 +41,13 @@ http://localhost:8080/swagger-ui/index.html
 
 ## Endpoints
 
-GET /users
-POST /users
-PATCH /users/{id}
-DELETE /users/{id}
-POST /login
+- GET /users
+- POST /users
+- PATCH /users/{id}
+- DELETE /users/{id}
+- POST /login
 
 ## Extras implemented
 - Postman collection
-- Swagger~~~~
+- Swagger
     

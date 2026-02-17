@@ -3,6 +3,7 @@ package com.chakray.api_users.controller;
 import com.chakray.api_users.dto.UserCreateRequest;
 import com.chakray.api_users.dto.UserPatchRequest;
 import com.chakray.api_users.dto.UserResponse;
+import com.chakray.api_users.service.UserMapper;
 import com.chakray.api_users.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,9 +20,11 @@ import java.util.UUID;
 public class UsersController {
 
     private final UserService userService;
+    private final UserMapper userMapper;
 
-    public UsersController(UserService userService) {
+    public UsersController(UserService userService, UserMapper userMapper) {
         this.userService = userService;
+        this.userMapper = userMapper;
     }
 
     @Operation(summary = "Get users")
@@ -32,7 +35,7 @@ public class UsersController {
     ) {
         return userService.getUsers(sortedBy, filter)
                 .stream()
-                .map(userService::toResponse)
+                .map(userMapper::toResponse)
                 .toList();
     }
 
@@ -40,14 +43,14 @@ public class UsersController {
     @PostMapping
     public UserResponse create(@Valid @RequestBody UserCreateRequest req) {
         var u = userService.createUser(req);
-        return userService.toResponse(u);
+        return userMapper.toResponse(u);
     }
 
     @Operation(summary = "Update information for any user")
     @PatchMapping("/{id}")
     public UserResponse patch(@PathVariable UUID id, @Valid @RequestBody UserPatchRequest req) {
         var u = userService.patchUser(id, req);
-        return userService.toResponse(u);
+        return userMapper.toResponse(u);
     }
 
     @Operation(summary = "Delete users")
